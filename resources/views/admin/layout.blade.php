@@ -60,6 +60,11 @@
                 Services
             </a>
 
+            <a href="/slots"
+            class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">
+                Slots
+            </a>
+            
             <a href="#"
                class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">
                 Appointments

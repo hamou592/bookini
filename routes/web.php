@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProviderController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SlotController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -70,6 +71,22 @@ Route::middleware([
     Route::put('/services/{id}', [ServiceController::class, 'update']);
 
     Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
+});
+
+Route::middleware([
+    'auth',
+    'hasRole:super_admin,provider_admin,secretary,doctor'
+])->group(function () {
+
+    Route::get('/slots', [SlotController::class, 'index']);
+
+    Route::get('/slots/create', [SlotController::class, 'create']);
+    Route::post('/slots', [SlotController::class, 'store']);
+
+    Route::get('/slots/{id}/edit', [SlotController::class, 'edit']);
+    Route::put('/slots/{id}', [SlotController::class, 'update']);
+
+    Route::delete('/slots/{id}', [SlotController::class, 'destroy']);
 });
 
 // Profile
